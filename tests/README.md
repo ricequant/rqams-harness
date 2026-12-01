@@ -18,6 +18,10 @@ python -m pytest tests -q
 
 测试按业务块覆盖已实现的消费者可见行为与错误边界，不代表当前全部公开操作均有调用覆盖；操作集合以 `rqamsh schema` 为准。重点回归包括部署凭据隔离、地址优先级、集合索引过期、实时/历史分流、批量部分失败及模拟交易逐文件失败。用例文件按业务块划分（如 `test_products.py`、`test_balances.py`、`test_analytics.py`、`test_permissions.py`、`test_workspaces.py`、`test_trades.py`、`test_paper_trading.py`），`test_client.py` 提供共用的 `service` fixture：它启动真实的 `ThreadingHTTPServer`；业务请求按脚本顺序出队，资源目录端点按路径匹配——`catalog_routes(...)` 一次登记三个集合端点，使断言不依赖并发到达顺序。测试验证实际 HTTP 请求和返回/异常，不验证服务端计算，也不能证明真实环境联调或端到端耗时已达标。
 
+## 发布与业务验收
+
+[业务验收用例](acceptance/README.md)单独覆盖发行包与 Skill 安装、ST 业务操作和 Agent 分析。它们不是 `pytest` 的一部分；默认测试命令不会安装候选包、登录 AMS 或写业务数据。
+
 ## 本机联调：首次网页登录，后续复用身份
 
 本机首次联调由 Agent 主动执行 CLI 只读命令；缺身份时会打开本机登录页，用户在页面填写 key，保存到隔离用户目录的 `rqamsh_settings.json` 后继续原命令。不要把管理员签发 Bearer 令牌与代办账号密码登录混为一谈，也不要仅因工具捕获输出或非 TTY 就禁用浏览器。测试新用户流程时使用独立用户目录与 `RQAMSH_SETTINGS`，不要删除真实配置或卸载现有 Skill；按需接入见[接入与已有上下文](../docs/demo/README.md#使用方式用户说业务agent-读文档)。地址优先级见[建立连接](../docs/connection.md#建立连接)，未指定地址时优先沿用保存部署，没有保存地址才回退官方地址。已有身份时直接复用；也可先运行 `rqamsh auth`，或在明确远程、无图形或无人值守的探测脚本中显式注入令牌：

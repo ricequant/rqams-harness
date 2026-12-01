@@ -1,0 +1,104 @@
+{
+  "as_of": "2026-03-09T16:30:00+08:00",
+  "risk_window_calendar_days": 7,
+  "exchange_dates": ["2026-03-02", "2026-03-03", "2026-03-04", "2026-03-05", "2026-03-06", "2026-03-09"],
+  "product": {
+    "name": "示例指增一号",
+    "calendar": "exchange",
+    "strategy_category": "index_enhanced",
+    "trading_start_date": "2025-01-02",
+    "benchmark": {"type": "index", "id": "000852.XSHG"}
+  },
+  "position_columns": ["order_book_id", "asset_class", "direction", "industry", "quantity", "market_value"],
+  "balances": {
+    "2026-03-06": {
+      "date": "2026-03-06",
+      "kind": "settled",
+      "update_time": "2026-03-06T20:00:00+08:00",
+      "unit_net_value": 1.0,
+      "acc_unit_net_value": 1.05,
+      "daily_returns": -0.01,
+      "total_equity": 1000,
+      "positions": [
+        ["600000.XSHG", "stock", "long", "电子", 10, 100],
+        ["600009.XSHG", "stock", "long", "交通运输", 10, 90],
+        ["600010.XSHG", "stock", "long", "钢铁", 10, 80],
+        ["600015.XSHG", "stock", "long", "电子", 10, 70],
+        ["600016.XSHG", "stock", "long", "银行", 10, 65],
+        ["600019.XSHG", "stock", "long", "钢铁", 10, 60],
+        ["600028.XSHG", "stock", "long", "石油石化", 10, 55],
+        ["600030.XSHG", "stock", "long", "电子", 10, 50],
+        ["600031.XSHG", "stock", "long", "机械", 10, 48],
+        ["600036.XSHG", "stock", "long", "银行", 10, 42],
+        ["600050.XSHG", "stock", "long", null, 10, 10],
+        ["IM2603", "stock_index_futures", "long", null, 1, 180],
+        ["现金", "current_deposit", "long", null, 320, 320]
+      ],
+      "futures_sterilisation_market_value": -170
+    },
+    "2026-03-08": {
+      "date": "2026-03-08",
+      "kind": "settled",
+      "update_time": "2026-03-08T20:00:00+08:00",
+      "unit_net_value": 1.005,
+      "acc_unit_net_value": 1.055,
+      "daily_returns": 0.005,
+      "total_equity": 1005,
+      "positions": [
+        ["600000.XSHG", "stock", "long", "电子", 10, 105],
+        ["现金", "current_deposit", "long", null, 900, 900]
+      ],
+      "futures_sterilisation_market_value": 0
+    },
+    "2026-03-09": {
+      "date": "2026-03-09",
+      "kind": "realtime",
+      "update_time": "2026-03-09T16:20:00+08:00",
+      "unit_net_value": 1.02,
+      "acc_unit_net_value": 1.07,
+      "daily_returns": 0.02,
+      "total_equity": 1020,
+      "positions": [
+        ["600000.XSHG", "stock", "long", "电子", 10, 102],
+        ["600009.XSHG", "stock", "long", "交通运输", 10, 92],
+        ["600010.XSHG", "stock", "long", "钢铁", 10, 82],
+        ["600015.XSHG", "stock", "long", "电子", 10, 71],
+        ["600016.XSHG", "stock", "long", "银行", 10, 66],
+        ["600019.XSHG", "stock", "long", "钢铁", 10, 61],
+        ["600028.XSHG", "stock", "long", "石油石化", 10, 56],
+        ["600030.XSHG", "stock", "long", "电子", 10, 51],
+        ["600031.XSHG", "stock", "long", "机械", 10, 49],
+        ["600036.XSHG", "stock", "long", "银行", 10, 15],
+        ["600050.XSHG", "stock", "long", null, 10, 52],
+        ["IM2603", "stock_index_futures", "long", null, 1, 200],
+        ["现金", "current_deposit", "long", null, 311, 311]
+      ],
+      "futures_sterilisation_market_value": -188
+    }
+  },
+  "return_columns": ["date", "portfolio_daily_return", "benchmark_daily_return"],
+  "returns": [
+    ["2026-03-02", 0.005, 0.004],
+    ["2026-03-03", 0.003, 0.002],
+    ["2026-03-04", -0.004, -0.003],
+    ["2026-03-05", 0.01, 0.006],
+    ["2026-03-06", -0.01, -0.005],
+    ["2026-03-09", 0.02, 0.004]
+  ],
+  "style_exposures": {
+    "current": {
+      "template": "equity/factor",
+      "benchmark": {"type": "index", "id": "000852.XSHG"},
+      "weight_as_of": "2026-03-09T15:00:00+08:00",
+      "factor_date": "2026-03-09",
+      "active": {"momentum": 0.32, "size": -0.21}
+    },
+    "historical": {
+      "template": "equity/factor",
+      "benchmark": {"type": "index", "id": "000852.XSHG"},
+      "weight_as_of": "2026-03-06T15:00:00+08:00",
+      "factor_date": "2026-03-06",
+      "active": {"momentum": 0.2, "size": -0.3}
+    }
+  }
+}
